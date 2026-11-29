@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.7.19
+    image: traefik:v3.8.0
     security_opt:
       - no-new-privileges:true
     volumes:
@@ -97,7 +97,7 @@ services:
       - 127.0.0.1:9000:9000 # Necessary for HA, which is not on the same network
 
   ha:
-    image: ghcr.io/home-assistant/home-assistant:2026.11.2
+    image: ghcr.io/home-assistant/home-assistant:2026.11.3
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./ha/config:/config
@@ -183,7 +183,7 @@ services:
       traefik.http.routers.vw.middlewares: secure-headers@file
 
   errp:
-    image: ghcr.io/tarampampam/error-pages:4.2.7
+    image: ghcr.io/tarampampam/error-pages:4.2.8
     security_opt:
       - no-new-privileges:true
     environment:
@@ -266,7 +266,7 @@ services:
         condition: service_healthy
 
   immichml:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.3.6-openvino
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.1-openvino
     security_opt:
       - no-new-privileges:true
     devices:
@@ -276,7 +276,7 @@ services:
     mem_limit: ${IMMICH_ML_MEM}
 
   immichredis:
-    image: docker.io/valkey/valkey:9.2.0
+    image: docker.io/valkey/valkey:9.2.1
     security_opt:
       - no-new-privileges:true
     healthcheck:
@@ -362,7 +362,7 @@ services:
       - ./hermes/config.yaml:/opt/data/config.yaml:ro
 
   openwu:
-    image: ghcr.io/open-webui/open-webui:v0.13.4
+    image: ghcr.io/open-webui/open-webui:v0.13.5
     security_opt:
       - no-new-privileges:true
     labels:
